@@ -16,7 +16,6 @@ import Footer from './components/Footer';
 import AdsPienImprenta from './pages/public/AdsPienImprenta';
 import AdpiMarket from './pages/public/AdpiMarket';
 import AdpiRest from './pages/public/AdpiRest';
-import Adfood from './pages/public/Adfood';
 import AdpiGar from './pages/public/AdpiGar';
 import AdpiWear from './pages/public/AdpiWear';
 
@@ -97,7 +96,6 @@ export default function App() {
         <Route path="/adspien-imprenta" element={<AdsPienImprenta />} />
         <Route path="/adpimarket" element={<AdpiMarket />} />
         <Route path="/adpirest" element={<AdpiRest />} />
-        <Route path="/adfood" element={<Adfood />} />
         <Route path="/adpigar" element={<AdpiGar />} />
         <Route path="/adpiwear" element={<AdpiWear />} />
       </Routes>

@@ -29,7 +29,7 @@ export default function NavbarPublico() {
     { name: 'ADSPIEN', path: '/adspien-imprenta', icon: Printer, bgClass: 'bg-purple-600 text-white hover:bg-purple-700' },
     { name: 'AdpiMarket', path: '/adpimarket', icon: ShoppingCart, bgClass: 'bg-blue-600 text-white hover:bg-blue-700' },
     { name: 'AdpiRest', path: '/adpirest', icon: Utensils, bgClass: 'bg-orange-500 text-white hover:bg-orange-600' },
-    { name: 'Adfood', path: '/adfood', icon: Flame, bgClass: 'bg-red-600 text-white hover:bg-red-700' },
+    { name: 'Adfood', path: '/adfood', icon: Flame, bgClass: 'bg-red-600 text-white hover:bg-red-700', external: true },
     { name: 'AdpiGar', path: '/adpigar', icon: Wrench, bgClass: 'bg-amber-400 text-neutral-900 hover:bg-amber-500' },
     { name: 'AdpiWear', path: '/adpiwear', icon: Shirt, bgClass: 'bg-emerald-600 text-white hover:bg-emerald-700' },
   ];
@@ -114,12 +114,8 @@ export default function NavbarPublico() {
       <div className="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 flex-col space-y-3.5 z-50 items-end">
         {solutions.map((item) => {
           const IconComponent = item.icon;
-          return (
-            <Link 
-              key={item.path}
-              to={item.path} 
-              className="flex items-center gap-2 group transition-all duration-300 hover:-translate-x-1"
-            >
+          const content = (
+            <>
               {/* Circle (Left) */}
               <span className="w-10 h-10 rounded-full bg-white text-slate-800 flex items-center justify-center shadow-md border border-neutral-100/80 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg">
                 <IconComponent className="h-4.5 w-4.5 text-neutral-800" />
@@ -128,6 +124,26 @@ export default function NavbarPublico() {
               <span className={`px-4 py-2 rounded-full font-bold text-sm shadow-sm transition-all duration-300 ${item.bgClass} group-hover:shadow-md min-w-[130px] text-center`}>
                 {item.name}
               </span>
+            </>
+          );
+          if (item.external) {
+            return (
+              <a
+                key={item.path}
+                href={item.path}
+                className="flex items-center gap-2 group transition-all duration-300 hover:-translate-x-1"
+              >
+                {content}
+              </a>
+            );
+          }
+          return (
+            <Link 
+              key={item.path}
+              to={item.path} 
+              className="flex items-center gap-2 group transition-all duration-300 hover:-translate-x-1"
+            >
+              {content}
             </Link>
           );
         })}
@@ -180,12 +196,26 @@ export default function NavbarPublico() {
 
           {solutions.map((item) => {
             const IconComponent = item.icon;
+            const className = `flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm shadow-xs transition-transform hover:scale-[1.02] ${item.bgClass}`;
+            if (item.external) {
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className={className}
+                >
+                  <IconComponent className="h-4.5 w-4.5 shrink-0" />
+                  <span>{item.name}</span>
+                </a>
+              );
+            }
             return (
               <Link
                 key={item.path}
                 to={item.path}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm shadow-xs transition-transform hover:scale-[1.02] ${item.bgClass}`}
+                className={className}
               >
                 <IconComponent className="h-4.5 w-4.5 shrink-0" />
                 <span>{item.name}</span>
