@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/adfood",
+      "destination": "https://vercel.app"
+    },
+    {
+      "source": "/adfood/:path*",
+      "destination": "https://vercel.app/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
