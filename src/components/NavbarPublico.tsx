@@ -29,7 +29,7 @@ export default function NavbarPublico() {
     { name: 'ADSPIEN', path: '/adspien-imprenta', icon: Printer, bgClass: 'bg-purple-600 text-white hover:bg-purple-700' },
     { name: 'AdpiMarket', path: '/adpimarket', icon: ShoppingCart, bgClass: 'bg-blue-600 text-white hover:bg-blue-700' },
     { name: 'AdpiRest', path: '/adpirest', icon: Utensils, bgClass: 'bg-orange-500 text-white hover:bg-orange-600' },
-    { name: 'Adfood', path: '/adfood', icon: Flame, bgClass: 'bg-red-600 text-white hover:bg-red-700', external: true },
+    { name: 'Adfood', path: 'https://adpien.com', icon: Flame, bgClass: 'bg-red-600 text-white hover:bg-red-700', external: true },
     { name: 'AdpiGar', path: '/adpigar', icon: Wrench, bgClass: 'bg-amber-400 text-neutral-900 hover:bg-amber-500' },
     { name: 'AdpiWear', path: '/adpiwear', icon: Shirt, bgClass: 'bg-emerald-600 text-white hover:bg-emerald-700' },
   ];
@@ -131,6 +131,8 @@ export default function NavbarPublico() {
               <a
                 key={item.path}
                 href={item.path}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 group transition-all duration-300 hover:-translate-x-1"
               >
                 {content}
@@ -202,6 +204,8 @@ export default function NavbarPublico() {
                 <a
                   key={item.path}
                   href={item.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
                   className={className}
                 >
